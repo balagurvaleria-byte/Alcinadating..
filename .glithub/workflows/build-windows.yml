@@ -1,0 +1,57 @@
+name: Build Alcina Dating for Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  export-windows:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Install Godot 4.4.1 and export templates
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.4.1
+          use-dotnet: false
+          include-templates: true
+
+      - name: Check Godot version
+        run: godot --version
+
+      - name: Import and validate project
+        run: godot --headless --editor --path . --quit
+
+      - name: Export Windows x86_64
+        run: |
+          mkdir -p build dist/AlcinaDating
+          godot --headless --path . --export-release "Windows Desktop" build/AlcinaDating.exe
+          test -s build/AlcinaDating.exe
+          cp build/AlcinaDating.exe dist/AlcinaDating/AlcinaDating.exe
+          cp README_RU.md dist/AlcinaDating/ИНСТРУКЦИЯ.txt
+          cp LICENSE_ASSETS.txt dist/AlcinaDating/ЛИЦЕНЗИИ_И_РЕСУРСЫ.txt
+          cat > dist/AlcinaDating/ЗАПУСК.txt <<'TXT'
+          ALCINA DATING: CRIMSON MANOR
+          Windows x64 build for Winlator
+
+          Run AlcinaDating.exe.
+          First test: 960x540, Compatibility/OpenGL renderer.
+          The game is an original procedural 3D demo, not a photorealistic licensed recreation.
+          Progress is saved in the game's user data folder.
+          TXT
+          cd dist && zip -r ../AlcinaDating_Winlator_Windows_x64.zip AlcinaDating
+
+      - name: Upload Windows game artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: AlcinaDating-Winlator-Windows-x64
+          path: AlcinaDating_Winlator_Windows_x64.zip
+          if-no-files-found: error
+          retention-days: 30
