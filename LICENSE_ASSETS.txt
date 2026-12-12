@@ -1,0 +1,5 @@
+ASSET AND CHARACTER RIGHTS
+
+This project contains original source code and procedural placeholder meshes created for this demo. It does not contain Capcom/Resident Evil game files, official Alcina Dimitrescu models, textures, voice recordings, music, or animations.
+
+The name and character Alcina Dimitrescu are associated with Resident Evil Village and their respective rights holders. This fan project is not affiliated with or endorsed by Capcom. Any third-party assets added later must be obtained lawfully and used according to their licenses. Do not redistribute extracted game assets or copyrighted voice recordings.
